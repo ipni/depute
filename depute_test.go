@@ -35,7 +35,7 @@ func (m *mockNotifyStream) SendAndClose(resp *depute.NotifyContent_Response) err
 }
 
 func TestNotifyContentInitializesChunker(t *testing.T) {
-	d, err := New(WithHTTPListenAddr("127.0.0.1:0"), WithNoPubsubAnnounce(true))
+	d, err := New(WithNoPubsubAnnounce())
 	if err != nil {
 		t.Fatalf("New: %v", err)
 	}

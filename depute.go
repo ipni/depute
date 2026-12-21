@@ -74,8 +74,14 @@ func New(o ...Option) (*Depute, error) {
 		}
 	}
 
+	ch, err := chunker.NewChainChunker(opts.ls, 16384)
+	if err != nil {
+		return nil, fmt.Errorf("cannot create entries chain chunker: %w", err)
+	}
+
 	return &Depute{
 		options: opts,
+		chunker: ch,
 		senders: senders,
 		server:  grpc.NewServer(opts.grpcServerOpts...),
 	}, nil
